@@ -24,6 +24,15 @@ A LoRA fine-tune of Qwen2.5-0.5B-Instruct for Chinese roast / sharp-tongued dial
 For **research, entertainment, and learning only**. Outputs are fictional dialogue and are not directed at real individuals.
 Do not use this model for harassment, bullying, attacking real people, or generating illegal or discriminatory content.
 
+## What you need
+
+This repo is a **LoRA adapter**, not a standalone model. Two components are required at runtime:
+
+1. **Base model** — `Qwen/Qwen2.5-0.5B-Instruct` (~1 GB, download from Hugging Face / ModelScope)
+2. **This adapter** — `adapter_model.safetensors` (34 MB, from the v1.0 Release)
+
+The adapter alone cannot generate text; it must be attached to the base model. To get a **single-file standalone model**, merge the adapter into the base with `model.merge_and_unload()` and save — the result is a normal ~1 GB model that needs no peft library.
+
 ## Usage
 
 ```python
