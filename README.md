@@ -1,5 +1,5 @@
 ---
-license: agpl-3.0
+license: AGPL-3.0
 library_name: peft
 base_model: Qwen/Qwen2.5-0.5B-Instruct
 pipeline_tag: text-generation
