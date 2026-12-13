@@ -30,10 +30,12 @@ tags:
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import PeftModel
 
-base = "Qwen/Qwen2.5-0.5B-Instruct"
+base = "Qwen/Qwen2.5-0.5B-Instruct"                      # 基座模型（固定）
+lora = "Hello666cpu/roast-lora-qwen2.5-0.5b"             # 训练好的 LoRA 模型名
 tok = AutoTokenizer.from_pretrained(base)
 model = AutoModelForCausalLM.from_pretrained(base, device_map="auto")
-model = PeftModel.from_pretrained(model, "<你的用户名>/<仓库名>")
+# 权重在 GitHub Release：下载 roast-lora-weights.zip 解压到本地 ./adapter
+model = PeftModel.from_pretrained(model, "./adapter")
 
 msg = "<|im_start|>user\n礼貌吗<|im_end|>\n<|im_start|>assistant\n"
 enc = tok(msg, return_tensors="pt").to(model.device)
