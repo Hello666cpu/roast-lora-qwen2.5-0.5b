@@ -1,5 +1,5 @@
 ---
-license: AGPL-3.0
+license: agpl-3.0
 library_name: peft
 base_model: Qwen/Qwen2.5-0.5B-Instruct
 pipeline_tag: text-generation
@@ -55,7 +55,7 @@ print(tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True))
 ## Training
 
 - LoRA r=16, alpha=32, target modules q/k/v/o/gate/up/down proj (~8.8M trainable parameters)
-- Dataset: 999 roast samples + 160 refusal samples (14 categories) + 5 counter-examples
+- Dataset: 2547 roast samples + 160 refusal samples (14 categories) + 5 counter-examples
 - 3 epochs, covering 40 instruction forms (15 imperative + 25 natural conversational patterns)
 
 ## Safety
@@ -75,5 +75,5 @@ AGPL-3.0 scope: if you distribute a modified version of this adapter, or provide
 ## Known Limitations
 
 - 160 refusal samples do not cover every unsafe phrasing; unseen requests may slip through
-- Style tends to be mild; roughly 1,000 samples set the upper bound on quality
+- Style quality is bounded by the ~2,500 sample corpus size
 - Occasional profanity — use an output filter as a backstop
