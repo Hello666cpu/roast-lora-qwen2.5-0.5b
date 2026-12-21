@@ -1,5 +1,5 @@
 ---
-license: AGPL-3.0
+license: agpl-3.0
 library_name: peft
 base_model: Qwen/Qwen2.5-0.5B-Instruct
 pipeline_tag: text-generation
@@ -55,7 +55,7 @@ print(tok.decode(out[0][enc["input_ids"].shape[1]:], skip_special_tokens=True))
 ## 训练
 
 - LoRA r=16, alpha=32, 目标模块 q/k/v/o/gate/up/down proj（约 880 万可训练参数）
-- 语料：999 条怼人 + 160 条拒答（14 类）+ 5 条日常反例
+- 语料：2547 条怼人 + 160 条拒答（14 类）+ 5 条日常反例
 - 3 轮训练，覆盖 40 种 instruction 形式（15 祈使句 + 25 自然对话句式）
 
 ## 安全说明
@@ -80,5 +80,5 @@ AGPL-3.0 义务范围：若你分发本 adapter 的修改版，或通过修改�
 ## 已知局限
 
 - 拒答语料 160 条，未穷尽所有违规表述
-- 风格偏温吞，约 1000 条语料决定上限
+- 风格质量受约 2500 条语料规模限制
 - 偶有脏话，需过滤层兜底
